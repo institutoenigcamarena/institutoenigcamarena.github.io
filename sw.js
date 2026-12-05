@@ -1,5 +1,5 @@
 // Service worker: guarda la app para abrirla sin conexión. Suba VERSION en cada publicación.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "iec-" + VERSION;
 const ARCHIVOS = ["./", "./index.html", "./app.css", "./app.js", "./panel.js", "./datos.js", "./config.js", "./datos-iniciales.js",
   "./aviso-privacidad.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/logo-emblema.png"];

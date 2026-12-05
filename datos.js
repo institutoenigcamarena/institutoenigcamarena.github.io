@@ -167,10 +167,12 @@
       const f = Object.assign({}, fila);
       if (tabla === "ajustes") f.id = 1;
       if (!f.id) delete f.id;
-      if (tabla === "citas" && !f.id) {
-        return q(sb().from("citas").insert(Object.assign({ estado: "confirmada" }, f)).select().single());
+      if (f.id) {
+        const id = f.id; delete f.id;
+        return q(sb().from(tabla).update(f).eq("id", id).select().single());
       }
-      return q(sb().from(tabla).upsert(f).select().single());
+      if (tabla === "citas") f.estado = f.estado || "confirmada";
+      return q(sb().from(tabla).insert(f).select().single());
     },
     async borrar(tabla, id) { return q(sb().from(tabla).delete().eq("id", id)); }
   };
