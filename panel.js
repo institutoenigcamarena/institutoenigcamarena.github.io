@@ -312,12 +312,25 @@
     const aj = (await Datos.listar("ajustes"))[0] || {};
     el.innerHTML = `<form class="form caja" id="p-aj">${CAMPOS_AJ.map((c) => campo(c, aj[c.n])).join("")}
       <button class="btn btn-oro" type="submit">Guardar ajustes</button></form>
+      <form class="form caja" id="p-clave"><h2>Cambiar contraseña del panel</h2>
+        <label>Nueva contraseña <small>(mínimo 10 caracteres)</small><input name="c1" type="password" autocomplete="new-password" required></label>
+        <label>Repita la nueva contraseña<input name="c2" type="password" autocomplete="new-password" required></label>
+        <p class="error" id="p-clave-err" role="alert"></p>
+        <button class="btn btn-oro" type="submit">Cambiar contraseña</button></form>
       ${Datos.modo === "demo" ? `<div class="caja"><h2>Demostración</h2><p class="nota">Borra las citas de prueba y vuelve al contenido inicial.</p><button class="btn btn-sec" data-p="reset-demo">Restablecer demostración</button></div>` : ""}`;
     el.querySelector("#p-aj").addEventListener("submit", async (e) => {
       e.preventDefault(); const o = leerForm(e.target, CAMPOS_AJ);
       o.anticipacion_horas = o.anticipacion_horas == null ? 12 : o.anticipacion_horas; o.dias_max = o.dias_max || 60;
       o.cancelacion_horas = o.cancelacion_horas == null ? 24 : o.cancelacion_horas;
       await tras(Datos.guardar("ajustes", o)); C.toast("Ajustes guardados");
+    });
+    el.querySelector("#p-clave").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(e.target)), err = el.querySelector("#p-clave-err");
+      if (f.c1.length < 10) return (err.textContent = "Use al menos 10 caracteres.");
+      if (f.c1 !== f.c2) return (err.textContent = "Las contraseñas no coinciden.");
+      try { await Datos.cambiarClave(f.c1); e.target.reset(); err.textContent = ""; C.toast("Contraseña cambiada"); }
+      catch (x) { err.textContent = x.message; }
     });
   }
 

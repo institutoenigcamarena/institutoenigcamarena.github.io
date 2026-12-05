@@ -98,6 +98,7 @@
       sessionStorage.setItem("iec-demo-admin", "1"); return { email: email || "demo" };
     },
     async salir() { sessionStorage.removeItem("iec-demo-admin"); },
+    async cambiarClave() { throw new Error("En modo demostración no se puede cambiar la contraseña."); },
     async listar(tabla) { const d = demoLeer(); return tabla === "ajustes" ? [d.ajustes] : (d[tabla] || []).slice(); },
     async guardar(tabla, fila) {
       const d = demoLeer();
@@ -157,6 +158,7 @@
       return data.user;
     },
     async salir() { await sb().auth.signOut(); },
+    async cambiarClave(nueva) { const { error } = await sb().auth.updateUser({ password: nueva }); if (error) throw new Error(error.message); },
     async listar(tabla) {
       let consulta = sb().from(tabla).select("*");
       if (ORDEN[tabla]) consulta = consulta.order(ORDEN[tabla]);
