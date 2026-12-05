@@ -1,7 +1,7 @@
 // Contenido inicial (ejemplos). La fisioterapeuta puede editarlo todo desde el panel.
 // En modo demostración se carga en el navegador; con Supabase se importa con supabase/datos-iniciales.sql.
 window.IEC_INICIAL = {
-  version: 2,
+  version: 3,
   ajustes: {
     id: 1,
     whatsapp: "52 477 135 0132",
@@ -10,6 +10,8 @@ window.IEC_INICIAL = {
     direccion: "Avenida Panorama 323B, Colonia Panorama, C.P. 37160, León, Guanajuato",
     mapa_url: "https://maps.app.goo.gl/2wneWvEFfrM8x2HX8",
     cedula: "11849777",
+    instagram_url: "",
+    facebook_url: "",
     bienvenida: "Ejercicios, guías y recomendaciones para acompañar su tratamiento, en un solo lugar.",
     nota_horario: "Domingos solo urgencias: escríbanos por WhatsApp.",
     nota_precios: "El costo de las sesiones subsecuentes depende del tratamiento.",

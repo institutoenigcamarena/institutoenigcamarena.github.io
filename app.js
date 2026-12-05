@@ -109,6 +109,8 @@
     const botones = [
       wa && `<a class="btn btn-oro" href="${wa}" target="_blank" rel="noopener">Escribir por WhatsApp</a>`,
       aj.telefono && `<a class="btn btn-sec" href="tel:${esc(aj.telefono)}">Llamar</a>`,
+      aj.instagram_url && `<a class="btn btn-sec" href="${esc(aj.instagram_url)}" target="_blank" rel="noopener">Instagram</a>`,
+      aj.facebook_url && `<a class="btn btn-sec" href="${esc(aj.facebook_url)}" target="_blank" rel="noopener">Facebook</a>`,
       aj.email && `<a class="btn btn-sec" href="mailto:${esc(aj.email)}?subject=${encodeURIComponent("Consulta")}">Enviar correo</a>`
     ].filter(Boolean).join("");
     return `<section class="caja caja-verde">
@@ -137,6 +139,7 @@
       </div>
       ${dir}
       ${aj.cedula ? `<p class="dir">Cédula profesional ${esc(aj.cedula)}</p>` : ""}
+      ${aj.instagram_url || aj.facebook_url ? `<p class="dir redes">${aj.instagram_url ? `<a href="${esc(aj.instagram_url)}" target="_blank" rel="noopener">Instagram</a>` : ""}${aj.instagram_url && aj.facebook_url ? " · " : ""}${aj.facebook_url ? `<a href="${esc(aj.facebook_url)}" target="_blank" rel="noopener">Facebook</a>` : ""}</p>` : ""}
     </section>
     ${plan.items.length ? `<a class="aviso-plan" href="#/mi-plan"><strong>Su plan en casa</strong><span>${plan.items.length} ${plan.items.length === 1 ? "elemento" : "elementos"} · ver y marcar lo realizado hoy →</span></a>` : ""}
     <section class="seccion">

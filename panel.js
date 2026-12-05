@@ -299,6 +299,8 @@
     { n: "email", l: "Correo electrónico", tipo: "email" },
     { n: "direccion", l: "Dirección" },
     { n: "mapa_url", l: "Enlace de Google Maps", tipo: "url" },
+    { n: "instagram_url", l: "Enlace de Instagram", tipo: "url" },
+    { n: "facebook_url", l: "Enlace de Facebook", tipo: "url" },
     { n: "cedula", l: "Cédula profesional" },
     { n: "bienvenida", l: "Texto de bienvenida (pantalla de inicio)", tipo: "textarea", filas: 2 },
     { n: "nota_horario", l: "Nota sobre el horario (en la agenda)", ayuda: "Ej.: Domingos solo urgencias" },
