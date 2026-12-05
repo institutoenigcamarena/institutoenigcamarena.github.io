@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instituto Enig Camarena · Fisioterapia Avanzada</title>
+<meta name="description" content="Ejercicios, guías y citas del Instituto Enig Camarena: fisioterapia dermatofuncional, suelo pélvico, cicatrización, posquirúrgico y posparto.">
+<meta name="theme-color" content="#36452F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Enig Camarena">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#/" aria-label="Inicio">
+    <img src="icons/logo-emblema.png" alt="" width="34" height="45">
+    <span class="marca-txt">
+      <span class="marca-sup">Instituto</span>
+      <span class="marca-nom">Enig Camarena</span>
+      <span class="marca-sub">Fisioterapia avanzada</span>
+    </span>
+  </a>
+  <a class="topo-cta" href="#/agendar">Agendar cita</a>
+</header>
+
+<div id="aviso-demo" class="aviso-demo" hidden>Modo demostración: los datos se guardan solo en este navegador.</div>
+
+<main id="vista" class="vista" tabindex="-1"></main>
+
+<nav class="navbar" aria-label="Navegación principal">
+  <a href="#/" data-nav="inicio"><span class="ico" aria-hidden="true">⌂</span>Inicio</a>
+  <a href="#/biblioteca" data-nav="biblioteca"><span class="ico" aria-hidden="true">▤</span>Biblioteca</a>
+  <a href="#/agendar" data-nav="agendar"><span class="ico" aria-hidden="true">◷</span>Citas</a>
+  <a href="#/dudas" data-nav="dudas"><span class="ico" aria-hidden="true">?</span>Dudas</a>
+  <a href="#/mi-plan" data-nav="mi-plan"><span class="ico" aria-hidden="true">✓</span>Mi plan</a>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="datos-iniciales.js"></script>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>
