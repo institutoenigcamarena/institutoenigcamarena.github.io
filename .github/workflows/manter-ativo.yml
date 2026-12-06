@@ -1,0 +1,16 @@
+# Visita diária à base de dados (Supabase grátis entra em pausa após 7 dias sem uso).
+name: Manter agenda ativa
+on:
+  schedule:
+    - cron: "17 13 * * *"   # todos os dias, 13:17 UTC (7:17 em León)
+  workflow_dispatch:
+jobs:
+  visitar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pedido à base de dados
+        run: |
+          KEY=$(curl -s https://institutoenigcamarena.github.io/config.js | grep -o 'sb_publishable_[A-Za-z0-9_-]*')
+          code=$(curl -s -o /dev/null -w "%{http_code}" -H "apikey: $KEY" "https://isznmqsxotpmpiftyqhb.supabase.co/rest/v1/servicios?select=id&limit=1")
+          echo "Resposta: $code"
+          test "$code" = "200"
