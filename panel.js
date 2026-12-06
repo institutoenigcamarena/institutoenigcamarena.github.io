@@ -61,14 +61,16 @@
       <form id="p-login" class="form">
         <label>Correo<input name="email" type="email" autocomplete="username" ${demo ? 'value="demo@ejemplo.com"' : "required"}></label>
         <label>Contraseña<input name="clave" type="password" autocomplete="current-password" required></label>
+        <label class="check-linea"><input type="checkbox" id="p-ver"> <span>Mostrar contraseña</span></label>
         ${demo ? '<p class="nota">Modo demostración: la contraseña es <b>demo</b>.</p>' : ""}
         <p class="error" id="p-err" role="alert"></p>
         <button class="btn btn-oro ancho" type="submit">Entrar</button>
       </form></div>`;
+    raiz.querySelector("#p-ver").addEventListener("change", (e) => { raiz.querySelector("[name=clave]").type = e.target.checked ? "text" : "password"; });
     raiz.querySelector("#p-login").addEventListener("submit", async (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(e.target));
-      try { await Datos.entrar(f.email, f.clave); C.toast("Bienvenida"); window.App.pintar(); }
+      try { await Datos.entrar(String(f.email || "").trim().toLowerCase(), String(f.clave || "").trim()); C.toast("Bienvenida"); window.App.pintar(); }
       catch (err) { raiz.querySelector("#p-err").textContent = err.message; }
     });
   }
@@ -329,6 +331,7 @@
     el.querySelector("#p-clave").addEventListener("submit", async (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(e.target)), err = el.querySelector("#p-clave-err");
+      f.c1 = f.c1.trim(); f.c2 = f.c2.trim();
       if (f.c1.length < 10) return (err.textContent = "Use al menos 10 caracteres.");
       if (f.c1 !== f.c2) return (err.textContent = "Las contraseñas no coinciden.");
       try { await Datos.cambiarClave(f.c1); e.target.reset(); err.textContent = ""; C.toast("Contraseña cambiada"); }
