@@ -10,7 +10,7 @@ window.IEC_INICIAL = {
     direccion: "Avenida Panorama 323B, Colonia Panorama, C.P. 37160, León, Guanajuato",
     mapa_url: "https://maps.app.goo.gl/2wneWvEFfrM8x2HX8",
     cedula: "11849777",
-    instagram_url: "",
+    instagram_url: "https://www.instagram.com/enigcamarena.fisioterapeuta/",
     facebook_url: "",
     bienvenida: "Ejercicios, guías y recomendaciones para acompañar su tratamiento, en un solo lugar.",
     nota_horario: "Domingos solo urgencias: escríbanos por WhatsApp.",
